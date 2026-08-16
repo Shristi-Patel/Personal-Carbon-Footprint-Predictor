@@ -6,7 +6,7 @@ An interactive Machine Learning web application that estimates a user's carbon f
 
 ## Demo
 
-
+https://personal-carbon-footprint-predictor.streamlit.app/
 
 ---
 
