@@ -44,6 +44,11 @@ An interactive Machine Learning web application that estimates a user's carbon f
 
   * Smart recommendations based on user behavior
 
+* **SQL Data Querying**
+
+  * Loads the dataset into a normalized SQLite database
+  * Filter, aggregate, and join queries for exploratory analysis
+
 ---
 
 ## Machine Learning Pipeline
@@ -65,6 +70,27 @@ An interactive Machine Learning web application that estimates a user's carbon f
 
 ---
 
+## SQL Data Layer
+
+`load_to_sql.py` loads the raw CSV into a normalized SQLite database (`carbon_footprint.db`) with two tables:
+
+* `diet_types(diet_id, diet_name)` — lookup table for the diet categories
+* `footprint_records(record_id, personal_vehicle_km, public_vehicle_km, plane_journey_count, train_journey_count, electricity_kwh, water_usage_liters, waste_kg, carbon_footprint_kg, diet_id)` — references `diet_types` by foreign key
+
+It then runs three example queries against the database:
+
+1. **Filter** — records with high flight counts and an above-average carbon footprint
+2. **Aggregate** — average footprint and record count grouped by diet type
+3. **Join** — top 5 highest-footprint records joined against their diet type
+
+Run it with:
+
+```
+python load_to_sql.py
+```
+
+---
+
 ## Project Structure
 
 ```
@@ -72,8 +98,9 @@ carbon-footprint-app/
 │── app.py                # Streamlit UI
 │── predict.py            # Prediction logic
 │── explain.py            # SHAP explainability
-│── model.py              # Model loading
-│── utils.py              # Helper functions
+│── model.py               # Model loading
+│── utils.py                # Helper functions
+│── load_to_sql.py         # Loads data into SQLite and runs example SQL queries
 │── models/
 │     ├── ridge.pkl
 │     ├── rf.pkl
@@ -113,6 +140,12 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+### 5️. (Optional) Build the SQLite database and run example queries
+
+```
+python load_to_sql.py
+```
+
 ---
 
 ## Requirements
@@ -125,4 +158,3 @@ streamlit run app.py
 * Plotly
 * Pandas
 * NumPy
-
